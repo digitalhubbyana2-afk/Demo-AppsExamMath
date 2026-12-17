@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Demo Genius Exam Matematik</title>
+<meta name="claude:search" content="Demo interaktif Genius Exam Matematik, app peperiksaan digital untuk murid sekolah menengah Tingkatan 1 hingga 5. Pilih tingkatan, mod dan bab, tulis jalan pengiraan dengan pen pada skrin, hantar jawapan dan lihat skema langkah demi langkah. Tema hijau teal, untuk promosi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+:root{--bg:#f2f6f5;--card:#fff;--ink:#172c3f;--mute:#5d7573;--line:#d6e4e1;--pri:#0f766e;--dk:#0d3b3d;--soft:#e2f0ec;--ok:#e3f4e8;--okl:#2e8b57;--bad:#fdecec;--badl:#c0392b;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#13283d;z-index:30}
+header{background:#13283d;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 16px 18px}
+header b{display:block;font-size:22px;font-weight:700;letter-spacing:.02em}header b span{color:#6fd6c3}header small{display:block;font-size:11.5px;letter-spacing:.17em;color:#b9c7d0;margin-top:6px;max-width:220px;line-height:1.55}
+header button{background:#2a465c;color:#fff;border:0;border-radius:14px;padding:12px 16px;width:127px;flex:none;font:inherit;font-size:17px;line-height:1.5;font-weight:500;cursor:pointer}
+main{max-width:560px;margin:0 auto;padding:14px 13px 16px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#122c43,#075a5e);color:#fff;border-radius:22px;padding:24px 24px 26px}.hero::after{content:"∑";position:absolute;right:-4px;top:40px;font-size:280px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none;font-family:serif}
+.hero i{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.2em;color:#6fd6c3}.hero h1{margin:12px 0 14px;font-size:28.5px;line-height:1.2;font-weight:700}.hero p{margin:0 0 18px;opacity:.88;font-size:17.3px;line-height:1.55}
+.hero span{display:block;border:1px solid rgba(255,255,255,.3);border-radius:26px;padding:10px 14px;font-size:12.3px;line-height:1.45}
+.off{background:#ecf7ef;border:1.5px solid #a9d6bc;border-radius:18px;padding:14px 17px;margin:14px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.off b{color:#1f6b3f;font-size:15px}.off p{margin:6px 0 0;font-size:14px;line-height:1.42;color:var(--mute)}.off em{font-style:normal;background:#e3ecea;color:#0d5c52;border-radius:12px;padding:12px 14px;font-weight:700;font-size:13px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px 9px}.stat b{display:block;font-size:22px;font-weight:800;color:var(--pri)}.stat small{display:block;font-size:12px;line-height:2.2;margin-top:1px;color:var(--mute)}
+h2{font-size:22px;font-weight:700;margin:22px 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.opt b{display:block;font-size:16px}.opt small{color:var(--mute)}.opt.sel{border:2px solid var(--pri);background:var(--soft)}
+.mode{display:block;width:100%;margin-bottom:10px}.mode .ic{color:var(--pri);font-size:18px}.mode b{margin-top:6px}
+.chap{display:flex;gap:12px;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.chap i{flex:none;font-style:normal;font-weight:800;background:var(--soft);color:var(--pri);border-radius:10px;width:38px;height:38px;display:grid;place-items:center}
+.chap div{flex:1}.chap em{display:block;font-size:12px;color:var(--mute)}.chap small{font-size:12px;color:var(--mute)}.chap u{text-decoration:none;color:var(--mute);font-size:20px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#13283d;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar small{display:block;opacity:.85;font-size:12px}.bar b{font-size:15px}.bar .tm{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.send{background:var(--pri);color:var(--on);border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.two button{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit;font-weight:700;cursor:pointer}
+.nav{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.nav a{display:grid;place-items:center;height:34px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:13px}.nav a.dn{background:var(--okl);color:#fff;border-color:var(--okl)}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;margin-bottom:12px}
+.paper b{display:block;font-size:22px;letter-spacing:.04em}.paper small{display:block;color:var(--mute);font-style:italic;font-size:12px;margin-top:6px}
+.tag{display:inline-block;background:var(--soft);color:var(--pri);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700;margin-bottom:8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.qh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}.qh b{color:var(--ink);font-size:15px}.qh span{background:var(--soft);border-radius:8px;padding:2px 8px;font-size:11px}
+.qt{font-size:17px;font-weight:600;margin:10px 0 4px}.qe{font-style:italic;color:var(--mute);font-size:14px;margin:0 0 12px}
+.mx{display:inline-grid;grid-template-columns:auto auto;gap:2px 14px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:6px;padding:2px 8px;vertical-align:middle;text-align:center}
+.lbl{font-size:12px;font-weight:700;color:var(--pri);margin:10px 0 6px}
+.pad{background:var(--soft);border-radius:12px;padding:10px}.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tools button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font:inherit;font-weight:600;font-size:13px;color:var(--ink);cursor:pointer}.tools button.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
+canvas{display:block;width:100%;height:190px;background-color:#fff;background-image:linear-gradient(#e6eeec 1px,transparent 1px),linear-gradient(90deg,#e6eeec 1px,transparent 1px);background-size:20px 20px;border-radius:8px;touch-action:none}
+.hint{font-size:12px;color:var(--mute);margin:8px 0 0}
+input.ans{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;background:var(--card);color:var(--ink)}
+.flag{font-size:13px;color:#a8741a;margin-top:8px;cursor:pointer;background:none;border:0;font-family:inherit;padding:0}
+.res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;margin-bottom:14px}.res .big{font-size:46px;font-weight:800;color:var(--pri)}
+.sk{border-radius:12px;padding:12px 14px;margin-top:10px;font-size:14px}.sk.ok{background:var(--ok)}.sk.no{background:var(--bad)}.sk ol{margin:6px 0 0;padding-left:20px}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:center;z-index:25}
+.cta span{font-size:12px;color:var(--mute);font-weight:600}
+.wa{background:#25a244;color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 16px;white-space:nowrap;display:inline-block}
+.modal{position:fixed;inset:0;background:rgba(5,20,20,.6);display:none;place-items:center;z-index:40;padding:20px}.modal.on{display:grid}
+.modal div{background:var(--card);border-radius:18px;padding:22px;max-width:340px;text-align:center}.modal p{margin:8px 0 16px}
+.modal button{display:block;margin:12px auto 0;background:none;border:0;font:inherit;color:var(--mute);font-weight:600;cursor:pointer}
+.bd{display:inline-block;background:#f2b300;color:#2a1d00;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:2px 7px;margin-bottom:6px}
+.lk{display:inline-block;background:var(--soft);color:var(--mute);font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px;margin-bottom:6px}
+.opt.dim,.chap.dim{opacity:.6}
+.guide{background:#fff6d6;border:1px solid #f2b300;color:#4a3600;border-radius:14px;padding:12px 14px;margin:18px 0 0;font-size:14px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f2b300;outline-offset:2px}
+summary{cursor:pointer;font-size:13px;color:var(--mute);margin-top:10px}textarea.ans{margin-top:8px;resize:vertical}
+</style>
+</head>
+<body>
+<header><div><b>GENIUS <span>EXAM</span></b><small>MATEMATIK • SEKOLAH MENENGAH</small></div><button onclick="S.tk=null;S.mode=null;go('home')">Laman utama</button></header>
+<main id="app"></main>
+<div class="cta"><span>Ini demo percuma</span><a class="wa" href="#" id="wa">Dapatkan versi penuh</a></div>
+<div class="modal" id="m"><div><b style="font-size:18px">Ini ada dalam versi penuh</b><p>Demo ini hanya buka Tingkatan 5, bab Ubahan dan Simulasi Set 1. Versi penuh ada semua tingkatan, bab, simulasi peperiksaan dan skema langkah demi langkah.</p><a class="wa" href="#" id="wa2">Dapatkan versi penuh</a><button onclick="lock(false)">Teruskan demo</button></div></div>
+<script>
+// Tukar kepada nombor WhatsApp atau halaman jualan sendiri
+const CTA="https://wa.me/60176016391?text=Hi%2C%20saya%20berminat%20nak%20dapatkan%20Apps%20Genius%20Exam%20Matematik.%20Boleh%20berikan%20details%20pembayaran?";
+["wa","wa2"].forEach(i=>{const e=document.getElementById(i);e.href=CTA;e.target="_blank";e.rel="noopener"});
+const $=id=>document.getElementById(id);
+const TK=[["Tingkatan 1","KP2027 • 8 tajuk"],["Tingkatan 1","KSSM • 13 bab"],["Tingkatan 2","KSSM • 13 bab"],["Tingkatan 3","KSSM • 9 bab"],["Tingkatan 4","KSSM • 10 bab"],["Tingkatan 5","KSSM • 8 bab"]];
+const CH=[["Ubahan","Variation"],["Matriks","Matrices"],["Matematik Pengguna: Insurans","Consumer Mathematics: Insurance"],["Matematik Pengguna: Percukaian","Consumer Mathematics: Taxation"],["Kekongruenan, Pembesaran dan Gabungan Transformasi","Congruency, Enlargement and Combined Transformations"],["Nisbah dan Graf Fungsi Trigonometri","Ratios and Graphs of Trigonometric Functions"],["Sukatan Serakan Data Terkumpul","Measures of Dispersion for Grouped Data"],["Pemodelan Matematik","Mathematical Modelling"]];
+const mx=(a,b,c,d)=>`<span class="mx"><span>${a}</span><span>${b}</span><span>${c}</span><span>${d}</span></span>`;
+const TOP=[
+{b:"Ubahan",m:"y berubah secara langsung dengan x². Jika y=12 ketika x=2, cari y apabila x=5.",e:"y varies directly as x². If y=12 when x=2, find y when x=5.",a:"75",s:["y = kx²","12 = k(2)² → k = 3","y = 3(5)² = 75"]},
+{b:"Ubahan",m:"y berubah secara songsang dengan x. Jika y=8 ketika x=3, cari y apabila x=6.",e:"y varies inversely as x. If y=8 when x=3, find y when x=6.",a:"4",s:["y = k/x","8 = k/3 → k = 24","y = 24/6 = 4"]}];
+const SIM=[
+{b:"Ubahan",m:"y berubah secara langsung dengan x². y=1296 apabila x=18. Cari y apabila x=20.",e:"y varies directly as x². y=1296 when x=18. Find y when x=20.",a:"1600",s:["y = kx²","1296 = k(18)² → k = 1296/324 = 4","y = 4(20)² = 1600"]},
+{b:"Matriks",m:`Matriks A= ${mx(18,4,5,3)}. Cari penentu A.`,e:`Matrix A= ${mx(18,4,5,3)}. Find det(A).`,a:"34",s:["det(A) = ad − bc","= (18)(3) − (4)(5)","= 54 − 20 = 34"]},
+{b:"Matematik",sub:"Pengguna: Insurans",m:"Polisi insurans melindungi kerugian sehingga RM18000 dengan deduktibel RM400. Kerugian yang dilindungi RM9000. Andaikan tiada syarat lain. Cari pampasan (RM).",e:"Insurance covers losses up to RM18000 with deductible RM400. Covered loss RM9000. Assume no other conditions. Find compensation (RM).",a:"8600",s:["Pampasan = kerugian − deduktibel","= 9000 − 400","= RM8600"]},
+{b:"Matematik",sub:"Pengguna: Percukaian",m:"Dalam model cukai ringkas, kadar 4% dikenakan atas pendapatan bercukai RM18000. Cari cukai (RM).",e:"In a simplified tax model, a 4% rate applies to taxable income of RM18000. Find tax (RM).",a:"720",s:["Cukai = 4% × 18000","= 0.04 × 18000","= RM720"]}];
+let S={v:"home",tk:null,mode:null,scr:null,sim:false,qs:[],tot:30,t:0,ans:[],strokes:[],tick:null};
+function lock(o){$("m").classList.toggle("on",o)}
+function go(v){clearInterval(S.tick);S.v=v;S.scr=null;render();scrollTo(0,0)}
+function pickTk(i){if(i!==5)return lock(true);S.tk=5;S.mode=null;S.scr="s2";render()}
+function pickMode(m){if(m==="x")return lock(true);S.mode=m;S.scr="s3";render()}
+function start(sim){S.sim=sim;S.qs=sim?SIM:TOP;S.tot=sim?24:30;S.ans=S.qs.map(()=>"");S.strokes=S.qs.map(()=>[]);S.t=3599;go("exam");if(sim)S.tick=setInterval(()=>{S.t--;const e=$("tm");if(e)e.textContent=fmt(S.t)},1000)}
+function fmt(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+const BD=(on,t)=>`<span class="${on?"bd":"lk"}">${on?t:"🔒 VERSI PENUH"}</span>`;
+function render(){
+let h="";
+if(S.v==="home"){
+h+=`<section class="hero"><i>PEPERIKSAAN DIGITAL</i><h1>Latih cara fikir.<br>Kuasai cara jawab.</h1><p>Latihan berstruktur dengan rajah, ruang jalan pengiraan dan skema jawapan. Belajar mengikut bab atau duduki set latihan berjangka masa.</p><span>Edisi 2.5 • Dwibahasa • Skema langkah demi langkah • Offline Mode</span></section>
+<div class="off"><div><b>✓ Sedia digunakan offline</b><p>Soalan, rajah dan fungsi latihan sudah disimpan. Boleh tutup dan buka semula tanpa internet pada peranti ini.</p></div><em>Semak semula</em></div>
+<div class="stats"><div class="stat"><b>1–5</b><small>Tingkatan</small></div><div class="stat"><b>61</b><small>Bab & tajuk*</small></div><div class="stat"><b>2,550</b><small>Item latihan & simulasi*</small></div></div>
+<div class="guide">👆 <b>Bahagian untuk demo:</b> Tingkatan 5 → Latihan topikal → bab <b>Ubahan</b>, atau Simulasi peperiksaan → Set 1. Yang bertanda 🔒 ada dalam versi penuh.</div>
+<h2>01 / Pilih tingkatan</h2><div class="opts">`;
+TK.forEach((t,i)=>h+=`<button class="opt ${i===5?"sel":"dim"}" ${S.tk===5&&i!==5?"":""} onclick="pickTk(${i})">${BD(i===5,"DEMO")}<br><b>${t[0]}</b><small>${t[1]}</small></button>`);
+h+="</div>";
+if(S.tk===5){
+h+=`<h2 id="s2">02 / Pilih mod</h2>
+<button class="opt mode ${S.mode==="top"?"sel":""}" onclick="pickMode('top')"><span class="bd">DEMO · BAB UBAHAN</span><br><span class="ic">▤</span><b>Latihan topikal</b><small>Sehingga 30 item setiap bab, jawapan dan jalan kerja.</small></button>
+<button class="opt mode ${S.mode==="sim"?"sel":""}" onclick="pickMode('sim')"><span class="bd">DEMO · SET 1</span><br><span class="ic">◷</span><b>Simulasi peperiksaan (5 set)</b><small>5 set tetap · 24 item respons bertulis setiap set · 60 minit.</small></button>
+<button class="opt mode dim" onclick="pickMode('x')"><span class="lk">🔒 VERSI PENUH</span><br><span class="ic">↻</span><b>Ulang kaji kesalahan</b><small>Jawab semula item yang belum tepat.</small></button>`;}
+if(S.mode==="top"){h+=`<h2 id="s3">03 / Pilih bab</h2>`;CH.forEach((c,i)=>h+=`<button class="chap ${i?"dim":""}" onclick="${i?"lock(true)":"start(false)"}"><i>${String(i+1).padStart(2,"0")}</i><div>${BD(!i,"DEMO")}<br><b>${c[0]}</b><em>${c[1]}</em><small>30 item respons bertulis</small></div><u>›</u></button>`)}
+if(S.mode==="sim"){h+=`<h2 id="s3">03 / Pilih set simulasi KSSM</h2>`;for(let i=0;i<5;i++)h+=`<button class="chap ${i?"dim":""}" onclick="${i?"lock(true)":"start(true)"}"><i>${String(i+1).padStart(2,"0")}</i><div>${BD(!i,"DEMO")}<br><b>Simulasi KSSM — Set ${i+1}</b><small>24 soalan · 60 minit</small></div><u>›</u></button>`;h+=`<p style="color:var(--mute);font-size:13px">24 soalan setiap set · 60 minit · latihan simulasi Genius, bukan format rasmi KPM.</p>`}
+if(S.mode)h+=`<h2>Rekod latihan</h2><div class="chap" style="cursor:default"><div><b>Simulasi KP2027 — Set 1</b></div><small>0/24</small></div>`;
+}
+if(S.v==="exam"){
+const n=S.qs.length,T=S.tot;
+h+=`<div class="bar" style="margin:-14px -13px 14px"><div><small>${S.sim?"Simulasi peperiksaan":"Latihan topikal"} · Tingkatan 5 · KSSM</small><b id="cnt">0/${T} dijawab</b><br><button class="send" onclick="go('result')">Hantar</button></div>${S.sim?`<div class="tm" id="tm">${fmt(S.t)}</div>`:`<b style="font-size:20px">Latihan</b>`}</div>
+<div class="two"><button onclick="lock(true)">Cetak Soalan / Print Questions</button><button onclick="lock(true)">Cetak Skema / Print Answers</button></div>
+<div style="font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px">Navigasi soalan • warna hijau = dijawab</div>
+<div class="nav">${Array.from({length:T},(_,i)=>i<n?`<a href="#q${i}" id="n${i}">${i+1}</a>`:`<a href="#" onclick="lock(true);return false">${i+1}</a>`).join("")}</div>
+<div class="paper"><span class="tag">Tingkatan 5 · KSSM</span><b>MATEMATIK</b><b style="font-size:16px;margin-top:4px">${S.sim?"Simulasi KSSM — Set 1":"Ubahan"}</b><div style="margin-top:8px">${T} soalan · ${S.sim?"60 minit":"Tiada had masa"} · ${T} mata jawapan akhir</div><div style="font-size:13px;margin-top:6px">Jawab semua soalan. Tulis jalan pengiraan dengan jari atau stylus pada kertas digital. Masukkan jawapan akhir tanpa unit kecuali diminta.</div><small>Answer all questions. Show your working using your finger or stylus on the digital paper. Enter your final answer without units unless requested.</small></div>`;
+S.qs.forEach((q,i)=>h+=`<section class="q" id="q${i}"><div class="qh"><div><b>Soalan / Question ${i+1}</b> · ${q.b}${q.sub?`<div style="font-size:13px">${q.sub}</div>`:""}</div><span>1 mata akhir</span></div><p class="qt">${q.m}</p><p class="qe">${q.e}</p><div class="lbl">Jalan pengiraan / Working • tulis terus pada skrin</div><div class="pad"><div class="tools"><button class="on" id="pen${i}" onclick="tool(${i},'pen')">✎ Pen</button><button id="er${i}" onclick="tool(${i},'er')">◇ Pemadam</button><button onclick="undo(${i})">↶ Undo</button><button onclick="clr(${i})">Padam semua</button></div><canvas id="c${i}"></canvas><p class="hint">Guna jari, stylus atau tetikus. Untuk skrol halaman, sentuh di luar petak. Tulisan disimpan sepanjang sesi.</p></div><details><summary>Alternatif: taip jalan pengiraan</summary><textarea class="ans" rows="3" placeholder="Taip jalan pengiraan di sini"></textarea></details><div class="lbl">Jawapan akhir / Final answer</div><input class="ans" inputmode="decimal" placeholder="Tulis jawapan akhir" oninput="S.ans[${i}]=this.value;upd()"><button class="flag" onclick="this.textContent=this.dataset.on?'⚐ Tanda untuk semak':'⚑ Ditanda untuk semak';this.dataset.on=this.dataset.on?'':'1'">⚐ Tanda untuk semak</button></section>`);
+h+=`<section class="q" style="text-align:center"><b>Soalan ${n+1}–${T} ada dalam versi penuh</b><p style="color:var(--mute)">Demo ini hanya tunjuk ${n} soalan pertama. Tekan Hantar untuk lihat skema langkah demi langkah.</p><a class="wa" href="${CTA}" target="_blank" rel="noopener">Dapatkan versi penuh</a></section>`;}
+if(S.v==="result"){
+const ok=S.qs.map((q,i)=>norm(S.ans[i])===q.a),sc=ok.filter(Boolean).length;
+h+=`<div class="res"><div>${sc===S.qs.length?"🎉":"💪"}</div><div class="big">${sc}/${S.qs.length}</div><b>${sc===S.qs.length?"Cemerlang! Semua jawapan tepat.":"Bagus! Semak skema di bawah dan cuba lagi."}</b></div><h2 style="margin-top:0">Skema langkah demi langkah</h2>`;
+S.qs.forEach((q,i)=>h+=`<div class="sk ${ok[i]?"ok":"no"}"><b>Soalan ${i+1} · ${ok[i]?"✓ Tepat":"✗ Belum tepat"}</b><br>Jawapan anda: ${S.ans[i]||"(kosong)"} · Jawapan betul: <b>${q.a}</b><ol>${q.s.map(x=>`<li>${x}</li>`).join("")}</ol></div>`);
+h+=`<p style="color:var(--mute);font-size:13px;margin:16px 0">Dalam versi penuh, semua ${S.tot} soalan ada skema lengkap, rekod latihan dan ulang kaji kesalahan.</p><div style="display:flex;gap:10px"><button class="send" onclick="start(${S.sim})">Cuba semula</button><button class="send" style="background:var(--soft);color:var(--ink)" onclick="S.tk=null;S.mode=null;go('home')">Laman utama</button></div>`;}
+$("app").innerHTML=h;
+if(S.v==="exam")S.qs.forEach((_,i)=>setup(i));
+if(S.scr){const e=$(S.scr);S.scr=null;if(e)e.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}
+}
+function norm(v){return String(v||"").replace(/[^0-9.\-]/g,"").replace(/^0+(?=\d)/,"")}
+function upd(){const n=S.ans.filter(x=>x.trim()).length;$("cnt").textContent=n+"/"+S.tot+" dijawab";S.ans.forEach((x,i)=>$("n"+i).classList.toggle("dn",!!x.trim()))}
+const T=[];
+function setup(i){const c=$("c"+i),r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const x=c.getContext("2d");x.scale(d,d);T[i]="pen";let cur=null;
+const pt=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);cur={t:T[i],p:[pt(e)]};S.strokes[i].push(cur);draw(i)};
+c.onpointermove=e=>{if(!cur)return;cur.p.push(pt(e));draw(i)};
+c.onpointerup=c.onpointercancel=()=>{cur=null}}
+function draw(i){const c=$("c"+i),x=c.getContext("2d");x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.restore();x.lineCap=x.lineJoin="round";
+S.strokes[i].forEach(s=>{x.beginPath();x.globalCompositeOperation=s.t==="pen"?"source-over":"destination-out";x.strokeStyle="#0d3b3d";x.lineWidth=s.t==="pen"?2.5:16;s.p.forEach((p,k)=>k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(s.p.length===1)x.lineTo(s.p[0][0]+.1,s.p[0][1]);x.stroke()})}
+function tool(i,t){T[i]=t;$("pen"+i).classList.toggle("on",t==="pen");$("er"+i).classList.toggle("on",t==="er")}
+function undo(i){S.strokes[i].pop();draw(i)}
+function clr(i){S.strokes[i]=[];draw(i)}
+render();
+</script>
+</body>
+</html>
